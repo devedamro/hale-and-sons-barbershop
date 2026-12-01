@@ -576,7 +576,7 @@ enhanceSelect(document.getElementById("time"), { grid: true, emptyText: "Pick a 
 
 // ----- "Not sure what to ask for?" cut finder -----
 const PRICES = {
-  "Classic cut": 30, "Skin fade": 35, "Buzz cut": 20, "Beard trim": 18,
+  "Classic cut": 30, "Skin fade": 38, "Buzz cut": 20, "Beard trim": 18,
   "Hot towel shave": 40, "Cut + beard": 45, "Kids under 12": 22,
 };
 
@@ -632,7 +632,7 @@ function updateFinder() {
   document.getElementById("ticket-cut").textContent = suggestion.cut;
   document.getElementById("ticket-desc").textContent = suggestion.desc;
   document.getElementById("ticket-service").textContent = suggestion.service;
-  document.getElementById("ticket-price").textContent = "$" + PRICES[suggestion.service];
+  document.getElementById("ticket-price").textContent = "£" + PRICES[suggestion.service];
   const chair = BARBERS[suggestion.barber];
   document.getElementById("ticket-barber").textContent = `${suggestion.barber}, chair ${chair.chair}`;
 

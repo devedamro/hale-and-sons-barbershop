@@ -1,2 +1,5 @@
 # Local preview helper and Claude settings: not part of the website
 .claude/
+
+# Personal learning checklist
+READY-CHECKLIST.md
