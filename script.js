@@ -15,6 +15,7 @@ const BARBERS = {
   Marcus: { chair: 2, days: [3, 4, 5, 6, 0] },
   Dee:    { chair: 3, days: [2, 3, 4, 5] },
   Sam:    { chair: 4, days: [4, 5, 6, 0] },
+  Leah:   { chair: 5, days: [2, 3, 4, 5] },
 };
 const barbersOn = (day) => Object.keys(BARBERS).filter((b) => BARBERS[b].days.includes(day));
 

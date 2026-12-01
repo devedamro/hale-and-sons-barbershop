@@ -285,7 +285,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .barbers h2 { margin-bottom: 2rem; }
 .barber-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 2rem;
 }
 .barber p { margin: 0 0 0.75rem; max-width: 32ch; }
@@ -431,7 +431,7 @@ address {
 .chairs-hint.is-note { color: #ffd9a8; }
 .shop-floor {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 0.6rem;
   padding: 0.9rem;
   border-radius: 6px;
@@ -693,7 +693,7 @@ address {
   .hero { grid-template-columns: 1fr; }
   .board { transform: none; }
   .board-wait { transform: rotate(-2deg); right: 0; }
-  .barber-grid { grid-template-columns: repeat(2, 1fr); }
+  .barber-grid { grid-template-columns: repeat(3, 1fr); }
   .finder { grid-template-columns: 1fr; }
   .ticket-wrap { position: static; }
 }
