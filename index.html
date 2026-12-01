@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hale &amp; Sons Barbershop</title>
+  <meta name="description" content="Neighborhood barbershop on Fulton Street. Cuts, fades and hot towel shaves. Walk in or book a chair.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Barber chair seen from above, reused by each chair in the booking form -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="chair">
+        <!-- colours come from CSS variables on each chair, so the same drawing can be red, grey or highlighted -->
+        <rect x="3" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)"/>
+        <rect x="52" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)"/>
+        <rect x="8" y="3" width="48" height="17" rx="8.5" style="fill: var(--chair-back)"/>
+        <rect x="12" y="15" width="40" height="36" rx="9" style="fill: var(--chair-seat)"/>
+        <rect x="20" y="56" width="24" height="10" rx="3" style="fill: var(--chair-trim)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Hale &amp; Sons</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#barbers">Barbers</a></li>
+        <li><a href="#finder">Find your cut</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a class="nav-book" href="#book">Book a chair</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the price board is the star of the page -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Four chairs on Fulton Street since 1994.</h1>
+        <p class="lede">Cuts, fades and hot towel shaves. Walk in and grab a seat, or book ahead and skip the wait.</p>
+        <p class="status" id="open-status" aria-live="polite">Checking today's hours…</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Book a chair</a>
+          <a class="btn btn-quiet" href="#hours">See hours</a>
+        </div>
+      </div>
+
+      <div class="hero-boards">
+      <!-- Live wait board: hangs above the price list like a second sign -->
+      <figure class="board board-wait" aria-labelledby="wait-caption">
+        <div class="wait-lines" id="wait-board" aria-live="polite">
+          <p class="wait-big" id="wait-line">—</p>
+          <p class="wait-small" id="wait-time">Checking the chairs…</p>
+        </div>
+        <figcaption id="wait-caption"><span class="wait-dot" aria-hidden="true"></span>Walk-in wait right now</figcaption>
+      </figure>
+
+      <figure class="board" aria-label="Price list">
+        <ul class="board-list">
+          <li><span>Classic cut</span><span>$30</span></li>
+          <li><span>Skin fade</span><span>$35</span></li>
+          <li><span>Buzz cut</span><span>$20</span></li>
+          <li><span>Beard trim</span><span>$18</span></li>
+          <li><span>Hot towel shave</span><span>$40</span></li>
+          <li><span>Cut + beard</span><span>$45</span></li>
+          <li><span>Kids under 12</span><span>$22</span></li>
+        </ul>
+        <figcaption>Cash or card. Tips go straight to your barber.</figcaption>
+      </figure>
+      </div>
+    </section>
+
+    <section class="barbers" id="barbers" aria-labelledby="barbers-title">
+      <h2 id="barbers-title">Who's cutting</h2>
+      <div class="barber-grid">
+        <article class="barber">
+          <div class="chair" aria-hidden="true">1</div>
+          <h3>Ray Hale</h3>
+          <p>Opened the shop in '94. Scissor cuts, side parts, and the best hot towel shave on the block.</p>
+          <p class="days">In Tue–Sat</p>
+        </article>
+        <article class="barber">
+          <div class="chair" aria-hidden="true">2</div>
+          <h3>Marcus Hale</h3>
+          <p>Ray's son. Skin fades, tapers and sharp line-ups. Booked solid on Saturdays, so plan ahead.</p>
+          <p class="days">In Wed–Sun</p>
+        </article>
+        <article class="barber">
+          <div class="chair" aria-hidden="true">3</div>
+          <h3>Dee Okafor</h3>
+          <p>Textured hair, twists and designs. Patient with first-timers and kids who hate haircuts.</p>
+          <p class="days">In Tue–Fri</p>
+        </article>
+        <article class="barber">
+          <div class="chair" aria-hidden="true">4</div>
+          <h3>Sam Ortiz</h3>
+          <p>Beard shaping and grooming. Ask about the cut + beard combo if you want the full reset.</p>
+          <p class="days">In Thu–Sun</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="finder" id="finder" aria-labelledby="finder-title">
+      <div class="finder-questions">
+        <h2 id="finder-title">Not sure what to ask for?</h2>
+        <p class="finder-intro">Answer three questions and we'll suggest a cut, what it costs, and who does it best.</p>
+
+        <form id="finder-form">
+          <fieldset class="chips">
+            <legend>Your hair</legend>
+            <label><input type="radio" name="hair" value="straight"><span>Straight</span></label>
+            <label><input type="radio" name="hair" value="wavy"><span>Wavy</span></label>
+            <label><input type="radio" name="hair" value="curly"><span>Curly</span></label>
+            <label><input type="radio" name="hair" value="coily"><span>Coily</span></label>
+          </fieldset>
+          <fieldset class="chips">
+            <legend>How short do you want it after the cut?</legend>
+            <label><input type="radio" name="howshort" value="short"><span>Very short all over</span></label>
+            <label><input type="radio" name="howshort" value="sides"><span>Short sides, some on top</span></label>
+            <label><input type="radio" name="howshort" value="long"><span>Keep some length</span></label>
+          </fieldset>
+          <fieldset class="chips">
+            <legend>Anything else?</legend>
+            <label><input type="radio" name="extra" value="none"><span>Just the cut</span></label>
+            <label><input type="radio" name="extra" value="beard"><span>Beard too</span></label>
+            <label><input type="radio" name="extra" value="kid"><span>It's for a kid</span></label>
+          </fieldset>
+        </form>
+      </div>
+
+      <!-- Result shows as a numbered waiting ticket -->
+      <div class="ticket-wrap">
+      <div class="ticket" id="ticket" aria-live="polite">
+        <div class="ticket-empty" id="ticket-empty">
+          <p class="ticket-no">No. —</p>
+          <p>Answer all three and your ticket prints here.</p>
+        </div>
+        <div class="ticket-result" id="ticket-result" hidden>
+          <p class="ticket-no" id="ticket-no"></p>
+          <h3 id="ticket-cut"></h3>
+          <p id="ticket-desc"></p>
+          <dl class="ticket-facts">
+            <div><dt>Ask for</dt><dd id="ticket-service"></dd></div>
+            <div><dt>Price</dt><dd id="ticket-price"></dd></div>
+            <div><dt>Best chair</dt><dd id="ticket-barber"></dd></div>
+          </dl>
+          <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="visit" id="hours" aria-labelledby="hours-title">
+      <div>
+        <h2 id="hours-title">Hours</h2>
+        <table class="hours">
+          <tbody>
+            <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
+            <tr data-day="2"><th scope="row">Tuesday</th><td>9am – 7pm</td></tr>
+            <tr data-day="3"><th scope="row">Wednesday</th><td>9am – 7pm</td></tr>
+            <tr data-day="4"><th scope="row">Thursday</th><td>9am – 8pm</td></tr>
+            <tr data-day="5"><th scope="row">Friday</th><td>9am – 8pm</td></tr>
+            <tr data-day="6"><th scope="row">Saturday</th><td>8am – 5pm</td></tr>
+            <tr data-day="0"><th scope="row">Sunday</th><td>10am – 3pm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address>
+          212 Fulton Street<br>
+          Corner of Fulton &amp; 3rd<br>
+          <a href="tel:+15550142212">(555) 014-2212</a>
+        </address>
+        <p class="note">Street parking on 3rd. The bus stops right outside.</p>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-title">
+      <h2 id="book-title">Book a chair</h2>
+      <p class="book-intro">Pick a service and a time. We hold your chair for 10 minutes past your slot.</p>
+
+      <form id="book-form" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option>
+            <option data-meta="$30">Classic cut</option>
+            <option data-meta="$35">Skin fade</option>
+            <option data-meta="$20">Buzz cut</option>
+            <option data-meta="$18">Beard trim</option>
+            <option data-meta="$40">Hot towel shave</option>
+            <option data-meta="$45">Cut + beard</option>
+            <option data-meta="$22">Kids under 12</option>
+          </select>
+        </div>
+        <div class="field date-field">
+          <label for="date">Day</label>
+          <button class="date-trigger" id="date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal">
+            <span id="date-text">Pick a day</span>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
+          </button>
+          <div class="cal" id="cal" role="dialog" aria-label="Choose a day" hidden>
+            <div class="cal-head">
+              <button class="cal-nav" type="button" data-dir="-1" aria-label="Previous month">‹</button>
+              <p class="cal-month" id="cal-month" aria-live="polite"></p>
+              <button class="cal-nav" type="button" data-dir="1" aria-label="Next month">›</button>
+            </div>
+            <table class="cal-grid">
+              <thead>
+                <tr>
+                  <th scope="col" abbr="Monday" class="is-closed">Mo</th>
+                  <th scope="col" abbr="Tuesday">Tu</th>
+                  <th scope="col" abbr="Wednesday">We</th>
+                  <th scope="col" abbr="Thursday">Th</th>
+                  <th scope="col" abbr="Friday">Fr</th>
+                  <th scope="col" abbr="Saturday">Sa</th>
+                  <th scope="col" abbr="Sunday">Su</th>
+                </tr>
+              </thead>
+              <tbody id="cal-body"></tbody>
+            </table>
+            <p class="cal-note">Closed Mondays. Book up to 8 weeks ahead.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <select id="time" name="time" required>
+            <option value="">Pick a day first</option>
+          </select>
+        </div>
+        <!-- Chair-side booking: the shop floor seen from above. Each chair is a radio button. -->
+        <fieldset class="chairs-field">
+          <legend>Barber</legend>
+          <p class="chairs-hint" id="chairs-hint" aria-live="polite">Pick a chair, or let us seat you at the first one that opens.</p>
+          <div class="shop-floor">
+            <label class="chair-opt chair-any">
+              <input type="radio" name="barber" value="" checked>
+              <span class="chair-card">
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><rect x="8" y="4" width="48" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="12" y="16" width="40" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/><text x="32" y="39" text-anchor="middle">?</text></svg>
+                <span class="chair-name">First open</span>
+                <span class="chair-days">Shortest wait</span>
+              </span>
+            </label>
+            <label class="chair-opt" data-barber="Ray">
+              <input type="radio" name="barber" value="Ray">
+              <span class="chair-card">
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">1</text></svg>
+                <span class="chair-name">Ray</span>
+                <span class="chair-days">Tue–Sat</span>
+              </span>
+            </label>
+            <label class="chair-opt" data-barber="Marcus">
+              <input type="radio" name="barber" value="Marcus">
+              <span class="chair-card">
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">2</text></svg>
+                <span class="chair-name">Marcus</span>
+                <span class="chair-days">Wed–Sun</span>
+              </span>
+            </label>
+            <label class="chair-opt" data-barber="Dee">
+              <input type="radio" name="barber" value="Dee">
+              <span class="chair-card">
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">3</text></svg>
+                <span class="chair-name">Dee</span>
+                <span class="chair-days">Tue–Fri</span>
+              </span>
+            </label>
+            <label class="chair-opt" data-barber="Sam">
+              <input type="radio" name="barber" value="Sam">
+              <span class="chair-card">
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">4</text></svg>
+                <span class="chair-name">Sam</span>
+                <span class="chair-days">Thu–Sun</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Book chair</button>
+      </form>
+
+      <div class="confirm" id="confirm" hidden tabindex="-1">
+        <h3>Chair booked</h3>
+        <p id="confirm-text"></p>
+        <button class="btn btn-quiet" type="button" id="book-another">Book another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hale &amp; Sons Barbershop, 212 Fulton Street</p>
+    <p class="small">A practice site. The shop, people and phone number are made up.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
