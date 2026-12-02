@@ -157,7 +157,11 @@
             <div><dt>Price</dt><dd id="ticket-price"></dd></div>
             <div><dt>Best chair</dt><dd id="ticket-barber"></dd></div>
           </dl>
-          <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
+          <div class="ticket-actions">
+            <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
+            <!-- Second choice: only shown when a ticket suggests another barber too (e.g. kids with coily hair) -->
+            <button class="btn btn-quiet" type="button" id="ticket-book-alt" hidden></button>
+          </div>
         </div>
       </div>
       </div>

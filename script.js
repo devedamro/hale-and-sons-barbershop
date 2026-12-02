@@ -593,13 +593,13 @@ const CUTS = {
     straight: { cut: "Side part taper", service: "Classic cut", barber: "Ray", desc: "Tapered sides, a clean part, and enough on top to comb over." },
     wavy:     { cut: "Mid fade, textured top", service: "Skin fade", barber: "Marcus", desc: "Faded sides with the top cut into layers so the waves sit right." },
     curly:    { cut: "Taper with curls on top", service: "Classic cut", barber: "Dee", desc: "Short neat sides, curls left on top and shaped so they don't go flat." },
-    coily:    { cut: "Taper with twists", service: "Classic cut", barber: "Dee", desc: "Low taper with a defined top. Ask Dee about adding twists." },
+    coily:    { cut: "Taper with twists", service: "Classic cut", barber: "Leah", desc: "Low taper with a defined top. Ask Leah about adding twists." },
   },
   long: {
     straight: { cut: "Scissor cut", service: "Classic cut", barber: "Ray", desc: "All scissors, length kept on top and over the ears, just tidied up." },
     wavy:     { cut: "Long layers", service: "Classic cut", barber: "Ray", desc: "Length stays, weight comes out, so the waves move instead of puffing up." },
     curly:    { cut: "Curl shape-up", service: "Classic cut", barber: "Dee", desc: "A dry cut, curl by curl, so the shape works the way your hair falls." },
-    coily:    { cut: "Shape-up and trim", service: "Classic cut", barber: "Dee", desc: "Even out the length, clean up the edges, keep the volume." },
+    coily:    { cut: "Shape-up and trim", service: "Classic cut", barber: "Leah", desc: "Even out the length, clean up the edges, keep the volume." },
   },
 };
 
@@ -625,6 +625,10 @@ function updateFinder() {
     suggestion.service = "Kids under 12";
     suggestion.barber = "Dee";
     suggestion.desc += " Dee is patient with kids who hate haircuts.";
+    if (hair === "coily") {
+      suggestion.desc += " Leah is also great with kids and can provide a tailored cut for coily hair.";
+      suggestion.alt = "Leah"; // offer a second "Book with Leah instead" button
+    }
   }
 
   // ticket number changes with every answer, like pulling a new ticket
@@ -637,6 +641,11 @@ function updateFinder() {
   const chair = BARBERS[suggestion.barber];
   document.getElementById("ticket-barber").textContent = `${suggestion.barber}, chair ${chair.chair}`;
 
+  // Show the second button only when this ticket has another barber to offer
+  const altBtn = document.getElementById("ticket-book-alt");
+  altBtn.hidden = !suggestion.alt;
+  if (suggestion.alt) altBtn.textContent = `Book with ${suggestion.alt} instead`;
+
   ticketEmpty.hidden = true;
   ticketResult.hidden = false;
   ticketResult.classList.remove("is-printing");
@@ -645,17 +654,21 @@ function updateFinder() {
 }
 finderForm.addEventListener("change", updateFinder);
 
-// "Book this cut" fills in the booking form and jumps to it
-document.getElementById("ticket-book").addEventListener("click", () => {
+// Fill in the booking form with the ticket's service and the chosen barber, then jump to it
+function bookFromTicket(barber) {
   if (!suggestion) return;
   if (!form.hidden) {
     const service = document.getElementById("service");
     service.value = suggestion.service;
     document.getElementById("service-pick").setAttribute("aria-invalid", "false");
     refreshPickers();
-    chooseBarber(suggestion.barber);
+    chooseBarber(barber);
   }
   document.getElementById("book").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   const name = document.getElementById("name");
   (name.value ? dateBtn : name).focus({ preventScroll: true });
-});
+}
+
+// "Book this cut" uses the suggested barber; the second button uses the alternative
+document.getElementById("ticket-book").addEventListener("click", () => bookFromTicket(suggestion.barber));
+document.getElementById("ticket-book-alt").addEventListener("click", () => bookFromTicket(suggestion.alt));

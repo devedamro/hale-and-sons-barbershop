@@ -374,6 +374,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .ticket-facts dt { color: #59606a; }
 .ticket-facts dd { margin: 0; font-weight: 600; text-align: right; }
+.ticket-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .ticket-result.is-printing { animation: ticket-print 0.4s ease-out; }
 @keyframes ticket-print {
   from { opacity: 0; transform: translateY(-10px); }
