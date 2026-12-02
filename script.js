@@ -49,7 +49,7 @@ function updateOpenStatus() {
       if (!h) continue;
       if (i === 0 && hour >= h[0]) continue; // already closed for today
       const when = i === 0 ? "today" : i === 1 ? "tomorrow" :
-        new Date(now.getTime() + i * 864e5).toLocaleDateString("en-US", { weekday: "long" });
+        new Date(now.getTime() + i * 864e5).toLocaleDateString("en-GB", { weekday: "long" });
       status.textContent = "Closed now. Opens " + when + " at " + formatHour(h[0]);
       break;
     }
@@ -82,7 +82,7 @@ function nextOpening(now) {
     const h = HOURS[d];
     if (!h || (i === 0 && hour >= h[0])) continue;
     const name = i === 0 ? "today" : i === 1 ? "tomorrow" :
-      new Date(now.getTime() + i * 864e5).toLocaleDateString("en-US", { weekday: "short" });
+      new Date(now.getTime() + i * 864e5).toLocaleDateString("en-GB", { weekday: "short" });
     return `${name} ${formatHour(h[0])}`;
   }
   return "soon";
@@ -175,7 +175,7 @@ function firstBookableFrom(d) {
 
 function renderCalendar() {
   const y = viewMonth.getFullYear(), m = viewMonth.getMonth();
-  calMonth.textContent = viewMonth.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  calMonth.textContent = viewMonth.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   prevBtn.disabled = y === today.getFullYear() && m === today.getMonth();
   nextBtn.disabled = new Date(y, m + 1, 1) > lastDay;
 
@@ -195,7 +195,7 @@ function renderCalendar() {
     btn.dataset.date = toISO(d);
     btn.tabIndex = sameDay(d, focusDay) ? 0 : -1;
 
-    let label = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+    let label = d.toLocaleDateString("en-GB", { weekday: "long", month: "long", day: "numeric" });
     if (!isBookable(d)) {
       btn.setAttribute("aria-disabled", "true");
       const inRange = d >= today && d <= lastDay;
@@ -236,7 +236,7 @@ function closeCalendar(returnFocus = true) {
 function chooseDay(d) {
   selectedDay = d;
   dateBtn.value = toISO(d);
-  dateText.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  dateText.textContent = d.toLocaleDateString("en-GB", { weekday: "short", month: "short", day: "numeric" });
   dateBtn.classList.add("has-value");
   dateBtn.setAttribute("aria-invalid", "false");
   fillTimes(d);
@@ -324,7 +324,7 @@ function updateChairs() {
     const off = selectedDay && !barberWorks(name, selectedDay);
     input.disabled = !!off;
     days.textContent = off
-      ? "Off " + selectedDay.toLocaleDateString("en-US", { weekday: "short" })
+      ? "Off " + selectedDay.toLocaleDateString("en-GB", { weekday: "short" })
       : opt.dataset.daysLabel;
   });
 }
@@ -344,7 +344,7 @@ form.addEventListener("change", (e) => {
 // Pick a barber from outside the form (used by the cut finder)
 function chooseBarber(name) {
   if (name && selectedDay && !barberWorks(name, selectedDay)) {
-    const dayName = selectedDay.toLocaleDateString("en-US", { weekday: "long" });
+    const dayName = selectedDay.toLocaleDateString("en-GB", { weekday: "long" });
     resetDay();
     form.elements.barber.value = name;
     setHint(`${name} isn't in on ${dayName}, so pick a new day.`, true);
@@ -381,7 +381,7 @@ form.addEventListener("submit", (e) => {
   errorBox.textContent = "";
   const data = new FormData(form);
   const barber = data.get("barber") || "the next free barber";
-  const day = selectedDay.toLocaleDateString("en-US", {
+  const day = selectedDay.toLocaleDateString("en-GB", {
     weekday: "long", month: "long", day: "numeric",
   });
   confirmText.textContent =

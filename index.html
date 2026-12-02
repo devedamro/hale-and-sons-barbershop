@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hale &amp; Sons Barbershop</title>
-  <meta name="description" content="Neighborhood barbershop on Fulton Street. Cuts, fades and hot towel shaves. Walk in or book a chair.">
+  <meta name="description"
+    content="Neighbourhood barbershop on Brick Road. Cuts, fades and hot towel shaves. Walk in or book a chair.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
@@ -18,11 +23,11 @@
     <defs>
       <g id="chair">
         <!-- colours come from CSS variables on each chair, so the same drawing can be red, grey or highlighted -->
-        <rect x="3" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)"/>
-        <rect x="52" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)"/>
-        <rect x="8" y="3" width="48" height="17" rx="8.5" style="fill: var(--chair-back)"/>
-        <rect x="12" y="15" width="40" height="36" rx="9" style="fill: var(--chair-seat)"/>
-        <rect x="20" y="56" width="24" height="10" rx="3" style="fill: var(--chair-trim)"/>
+        <rect x="3" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)" />
+        <rect x="52" y="20" width="9" height="28" rx="4.5" style="fill: var(--chair-trim)" />
+        <rect x="8" y="3" width="48" height="17" rx="8.5" style="fill: var(--chair-back)" />
+        <rect x="12" y="15" width="40" height="36" rx="9" style="fill: var(--chair-seat)" />
+        <rect x="20" y="56" width="24" height="10" rx="3" style="fill: var(--chair-trim)" />
       </g>
     </defs>
   </svg>
@@ -43,7 +48,7 @@
     <!-- Hero: the price board is the star of the page -->
     <section class="hero" id="top">
       <div class="hero-copy">
-        <h1>Four chairs on Fulton Street since 1994.</h1>
+        <h1>Five chairs on Brick Road since 1994.</h1>
         <p class="lede">Cuts, fades and hot towel shaves. Walk in and grab a seat, or book ahead and skip the wait.</p>
         <p class="status" id="open-status" aria-live="polite">Checking today's hours…</p>
         <div class="hero-actions">
@@ -53,27 +58,28 @@
       </div>
 
       <div class="hero-boards">
-      <!-- Live wait board: hangs above the price list like a second sign -->
-      <figure class="board board-wait" aria-labelledby="wait-caption">
-        <div class="wait-lines" id="wait-board" aria-live="polite">
-          <p class="wait-big" id="wait-line">—</p>
-          <p class="wait-small" id="wait-time">Checking the chairs…</p>
-        </div>
-        <figcaption id="wait-caption"><span class="wait-dot" aria-hidden="true"></span>Walk-in wait right now</figcaption>
-      </figure>
+        <!-- Live wait board: hangs above the price list like a second sign -->
+        <figure class="board board-wait" aria-labelledby="wait-caption">
+          <div class="wait-lines" id="wait-board" aria-live="polite">
+            <p class="wait-big" id="wait-line">—</p>
+            <p class="wait-small" id="wait-time">Checking the chairs…</p>
+          </div>
+          <figcaption id="wait-caption"><span class="wait-dot" aria-hidden="true"></span>Walk-in wait right now
+          </figcaption>
+        </figure>
 
-      <figure class="board" aria-label="Price list">
-        <ul class="board-list">
-          <li><span>Classic cut</span><span>£30</span></li>
-          <li><span>Skin fade</span><span>£38</span></li>
-          <li><span>Buzz cut</span><span>£20</span></li>
-          <li><span>Beard trim</span><span>£18</span></li>
-          <li><span>Hot towel shave</span><span>£40</span></li>
-          <li><span>Cut + beard</span><span>£45</span></li>
-          <li><span>Kids under 12</span><span>£22</span></li>
-        </ul>
-        <figcaption>Cash or card. Tips go straight to your barber.</figcaption>
-      </figure>
+        <figure class="board" aria-label="Price list">
+          <ul class="board-list">
+            <li><span>Classic cut</span><span>£30</span></li>
+            <li><span>Skin fade</span><span>£38</span></li>
+            <li><span>Buzz cut</span><span>£20</span></li>
+            <li><span>Beard trim</span><span>£18</span></li>
+            <li><span>Hot towel shave</span><span>£40</span></li>
+            <li><span>Cut + beard</span><span>£45</span></li>
+            <li><span>Kids under 12</span><span>£22</span></li>
+          </ul>
+          <figcaption>Cash or card. Tips go straight to your barber.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -104,7 +110,7 @@
           <p>Beard shaping and grooming. Ask about the cut + beard combo if you want the full reset.</p>
           <p class="days">In Thu–Sun</p>
         </article>
-         <article class="barber">
+        <article class="barber">
           <div class="chair" aria-hidden="true">5</div>
           <h3>Leah Brooks</h3>
           <p>Afro hair and braids. Book ahead on weekends.</p>
@@ -143,27 +149,36 @@
 
       <!-- Result shows as a numbered waiting ticket -->
       <div class="ticket-wrap">
-      <div class="ticket" id="ticket" aria-live="polite">
-        <div class="ticket-empty" id="ticket-empty">
-          <p class="ticket-no">No. —</p>
-          <p>Answer all three and your ticket prints here.</p>
-        </div>
-        <div class="ticket-result" id="ticket-result" hidden>
-          <p class="ticket-no" id="ticket-no"></p>
-          <h3 id="ticket-cut"></h3>
-          <p id="ticket-desc"></p>
-          <dl class="ticket-facts">
-            <div><dt>Ask for</dt><dd id="ticket-service"></dd></div>
-            <div><dt>Price</dt><dd id="ticket-price"></dd></div>
-            <div><dt>Best chair</dt><dd id="ticket-barber"></dd></div>
-          </dl>
-          <div class="ticket-actions">
-            <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
-            <!-- Second choice: only shown when a ticket suggests another barber too (e.g. kids with coily hair) -->
-            <button class="btn btn-quiet" type="button" id="ticket-book-alt" hidden></button>
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="ticket-empty" id="ticket-empty">
+            <p class="ticket-no">No. —</p>
+            <p>Answer all three and your ticket prints here.</p>
+          </div>
+          <div class="ticket-result" id="ticket-result" hidden>
+            <p class="ticket-no" id="ticket-no"></p>
+            <h3 id="ticket-cut"></h3>
+            <p id="ticket-desc"></p>
+            <dl class="ticket-facts">
+              <div>
+                <dt>Ask for</dt>
+                <dd id="ticket-service"></dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd id="ticket-price"></dd>
+              </div>
+              <div>
+                <dt>Best chair</dt>
+                <dd id="ticket-barber"></dd>
+              </div>
+            </dl>
+            <div class="ticket-actions">
+              <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
+              <!-- Second choice: only shown when a ticket suggests another barber too (e.g. kids with coily hair) -->
+              <button class="btn btn-quiet" type="button" id="ticket-book-alt" hidden></button>
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
 
@@ -172,24 +187,45 @@
         <h2 id="hours-title">Hours</h2>
         <table class="hours">
           <tbody>
-            <tr data-day="1"><th scope="row">Monday</th><td>Closed</td></tr>
-            <tr data-day="2"><th scope="row">Tuesday</th><td>9am – 7pm</td></tr>
-            <tr data-day="3"><th scope="row">Wednesday</th><td>9am – 7pm</td></tr>
-            <tr data-day="4"><th scope="row">Thursday</th><td>9am – 8pm</td></tr>
-            <tr data-day="5"><th scope="row">Friday</th><td>9am – 8pm</td></tr>
-            <tr data-day="6"><th scope="row">Saturday</th><td>8am – 5pm</td></tr>
-            <tr data-day="0"><th scope="row">Sunday</th><td>10am – 3pm</td></tr>
+            <tr data-day="1">
+              <th scope="row">Monday</th>
+              <td>Closed</td>
+            </tr>
+            <tr data-day="2">
+              <th scope="row">Tuesday</th>
+              <td>9am – 7pm</td>
+            </tr>
+            <tr data-day="3">
+              <th scope="row">Wednesday</th>
+              <td>9am – 7pm</td>
+            </tr>
+            <tr data-day="4">
+              <th scope="row">Thursday</th>
+              <td>9am – 8pm</td>
+            </tr>
+            <tr data-day="5">
+              <th scope="row">Friday</th>
+              <td>9am – 8pm</td>
+            </tr>
+            <tr data-day="6">
+              <th scope="row">Saturday</th>
+              <td>8am – 5pm</td>
+            </tr>
+            <tr data-day="0">
+              <th scope="row">Sunday</th>
+              <td>10am – 3pm</td>
+            </tr>
           </tbody>
         </table>
       </div>
       <div>
         <h2>Find us</h2>
         <address>
-          212 Fulton Street<br>
-          Corner of Fulton &amp; 3rd<br>
-          <a href="tel:+15550142212">(555) 014-2212</a>
+          12 Brick Road<br>
+          Corner of Brick Road &amp; Mill Street<br>
+          <a href="tel:+447700900123">07700 900123</a>
         </address>
-        <p class="note">Street parking on 3rd. The bus stops right outside.</p>
+        <p class="note">Street parking on Mill Street. The bus stops right outside.</p>
       </div>
     </section>
 
@@ -217,9 +253,14 @@
         </div>
         <div class="field date-field">
           <label for="date">Day</label>
-          <button class="date-trigger" id="date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cal">
+          <button class="date-trigger" id="date" type="button" aria-haspopup="dialog" aria-expanded="false"
+            aria-controls="cal">
             <span id="date-text">Pick a day</span>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4"/></svg>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+              stroke-width="1.6">
+              <rect x="2.5" y="4" width="15" height="13.5" rx="2" />
+              <path d="M2.5 8h15M6.5 2v4M13.5 2v4" />
+            </svg>
           </button>
           <div class="cal" id="cal" role="dialog" aria-label="Choose a day" hidden>
             <div class="cal-head">
@@ -253,12 +294,18 @@
         <!-- Chair-side booking: the shop floor seen from above. Each chair is a radio button. -->
         <fieldset class="chairs-field">
           <legend>Barber</legend>
-          <p class="chairs-hint" id="chairs-hint" aria-live="polite">Pick a chair, or let us seat you at the first one that opens.</p>
+          <p class="chairs-hint" id="chairs-hint" aria-live="polite">Pick a chair, or let us seat you at the first one
+            that opens.</p>
           <div class="shop-floor">
             <label class="chair-opt chair-any">
               <input type="radio" name="barber" value="" checked>
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><rect x="8" y="4" width="48" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/><rect x="12" y="16" width="40" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/><text x="32" y="39" text-anchor="middle">?</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <rect x="8" y="4" width="48" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-dasharray="5 4" />
+                  <rect x="12" y="16" width="40" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-dasharray="5 4" /><text x="32" y="39" text-anchor="middle">?</text>
+                </svg>
                 <span class="chair-name">First open</span>
                 <span class="chair-days">Shortest wait</span>
               </span>
@@ -266,7 +313,9 @@
             <label class="chair-opt" data-barber="Ray">
               <input type="radio" name="barber" value="Ray">
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">1</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">1</text>
+                </svg>
                 <span class="chair-name">Ray</span>
                 <span class="chair-days">Tue–Sat</span>
               </span>
@@ -274,7 +323,9 @@
             <label class="chair-opt" data-barber="Marcus">
               <input type="radio" name="barber" value="Marcus">
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">2</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">2</text>
+                </svg>
                 <span class="chair-name">Marcus</span>
                 <span class="chair-days">Wed–Sun</span>
               </span>
@@ -282,7 +333,9 @@
             <label class="chair-opt" data-barber="Dee">
               <input type="radio" name="barber" value="Dee">
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">3</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">3</text>
+                </svg>
                 <span class="chair-name">Dee</span>
                 <span class="chair-days">Tue–Fri</span>
               </span>
@@ -290,15 +343,19 @@
             <label class="chair-opt" data-barber="Sam">
               <input type="radio" name="barber" value="Sam">
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">4</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">4</text>
+                </svg>
                 <span class="chair-name">Sam</span>
                 <span class="chair-days">Thu–Sun</span>
               </span>
             </label>
-                        <label class="chair-opt" data-barber="Leah">
+            <label class="chair-opt" data-barber="Leah">
               <input type="radio" name="barber" value="Leah">
               <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true"><use href="#chair"/><text x="32" y="39" text-anchor="middle">5</text></svg>
+                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
+                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">5</text>
+                </svg>
                 <span class="chair-name">Leah</span>
                 <span class="chair-days">Tue–Fri</span>
               </span>
@@ -319,10 +376,11 @@
   </main>
 
   <footer class="site-footer">
-    <p>Hale &amp; Sons Barbershop, 212 Fulton Street</p>
+    <p>Hale &amp; Sons Barbershop, 12 Brick Road</p>
     <p class="small">A practice site. The shop, people and phone number are made up.</p>
   </footer>
 
   <script src="script.js"></script>
 </body>
+
 </html>

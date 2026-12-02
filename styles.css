@@ -25,6 +25,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+/* Anything marked hidden stays hidden, even if a class like .btn sets display */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
