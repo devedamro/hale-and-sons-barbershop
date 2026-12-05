@@ -104,11 +104,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--ink);
   text-decoration: none;
   font-weight: 500;
+    display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .site-header nav a:hover { color: var(--jar); }
 .site-header nav .nav-book {
   color: var(--leather);
-  border-bottom: 2px solid currentColor;
+    text-decoration: underline 2px;
+  text-underline-offset: 4px;
 }
 
 /* ---------- Buttons ---------- */
