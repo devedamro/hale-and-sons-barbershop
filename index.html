@@ -173,9 +173,7 @@
               </div>
             </dl>
             <div class="ticket-actions">
-              <button class="btn btn-primary" type="button" id="ticket-book">Book this cut</button>
-              <!-- Second choice: only shown when a ticket suggests another barber too (e.g. kids with coily hair) -->
-              <button class="btn btn-quiet" type="button" id="ticket-book-alt" hidden></button>
+              <a class="btn btn-primary" id="ticket-book" href="https://book.squareup.com/appointments/arxfw9xhmcwe9w/location/LF2J1BDHVSCMY" target="_blank" rel="noopener">Book this cut<span class="visually-hidden"> (opens Square's booking page in a new tab)</span></a>
             </div>
           </div>
         </div>
@@ -231,147 +229,14 @@
 
     <section class="book" id="book" aria-labelledby="book-title">
       <h2 id="book-title">Book a chair</h2>
-      <p class="book-intro">Pick a service and a time. We hold your chair for 10 minutes past your slot.</p>
+      <p class="book-intro">Pick your service, day and time on our booking page. You'll get a confirmation by email, and we hold your chair for 10 minutes past your slot.</p>
 
-      <form id="book-form" novalidate>
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-        </div>
-        <div class="field">
-          <label for="service">Service</label>
-          <select id="service" name="service" required>
-            <option value="">Choose a service</option>
-            <option data-meta="£30">Classic cut</option>
-            <option data-meta="£38">Skin fade</option>
-            <option data-meta="£20">Buzz cut</option>
-            <option data-meta="£18">Beard trim</option>
-            <option data-meta="£40">Hot towel shave</option>
-            <option data-meta="£45">Cut + beard</option>
-            <option data-meta="£22">Kids under 12</option>
-          </select>
-        </div>
-        <div class="field date-field">
-          <label for="date">Day</label>
-          <button class="date-trigger" id="date" type="button" aria-haspopup="dialog" aria-expanded="false"
-            aria-controls="cal">
-            <span id="date-text">Pick a day</span>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-              stroke-width="1.6">
-              <rect x="2.5" y="4" width="15" height="13.5" rx="2" />
-              <path d="M2.5 8h15M6.5 2v4M13.5 2v4" />
-            </svg>
-          </button>
-          <div class="cal" id="cal" role="dialog" aria-label="Choose a day" hidden>
-            <div class="cal-head">
-              <button class="cal-nav" type="button" data-dir="-1" aria-label="Previous month">‹</button>
-              <p class="cal-month" id="cal-month" aria-live="polite"></p>
-              <button class="cal-nav" type="button" data-dir="1" aria-label="Next month">›</button>
-            </div>
-            <table class="cal-grid">
-              <thead>
-                <tr>
-                  <th scope="col" abbr="Monday" class="is-closed">Mo</th>
-                  <th scope="col" abbr="Tuesday">Tu</th>
-                  <th scope="col" abbr="Wednesday">We</th>
-                  <th scope="col" abbr="Thursday">Th</th>
-                  <th scope="col" abbr="Friday">Fr</th>
-                  <th scope="col" abbr="Saturday">Sa</th>
-                  <th scope="col" abbr="Sunday">Su</th>
-                </tr>
-              </thead>
-              <tbody id="cal-body"></tbody>
-            </table>
-            <p class="cal-note">Closed Mondays. Book up to 8 weeks ahead.</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="time">Time</label>
-          <select id="time" name="time" required>
-            <option value="">Pick a day first</option>
-          </select>
-        </div>
-        <!-- Chair-side booking: the shop floor seen from above. Each chair is a radio button. -->
-        <fieldset class="chairs-field">
-          <legend>Barber</legend>
-          <p class="chairs-hint" id="chairs-hint" aria-live="polite">Pick a chair, or let us seat you at the first one
-            that opens.</p>
-          <div class="shop-floor">
-            <label class="chair-opt chair-any">
-              <input type="radio" name="barber" value="" checked>
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <rect x="8" y="4" width="48" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-dasharray="5 4" />
-                  <rect x="12" y="16" width="40" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"
-                    stroke-dasharray="5 4" /><text x="32" y="39" text-anchor="middle">?</text>
-                </svg>
-                <span class="chair-name">First open</span>
-                <span class="chair-days">Shortest wait</span>
-              </span>
-            </label>
-            <label class="chair-opt" data-barber="Ray">
-              <input type="radio" name="barber" value="Ray">
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">1</text>
-                </svg>
-                <span class="chair-name">Ray</span>
-                <span class="chair-days">Tue–Sat</span>
-              </span>
-            </label>
-            <label class="chair-opt" data-barber="Marcus">
-              <input type="radio" name="barber" value="Marcus">
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">2</text>
-                </svg>
-                <span class="chair-name">Marcus</span>
-                <span class="chair-days">Wed–Sun</span>
-              </span>
-            </label>
-            <label class="chair-opt" data-barber="Dee">
-              <input type="radio" name="barber" value="Dee">
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">3</text>
-                </svg>
-                <span class="chair-name">Dee</span>
-                <span class="chair-days">Tue–Fri</span>
-              </span>
-            </label>
-            <label class="chair-opt" data-barber="Sam">
-              <input type="radio" name="barber" value="Sam">
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">4</text>
-                </svg>
-                <span class="chair-name">Sam</span>
-                <span class="chair-days">Thu–Sun</span>
-              </span>
-            </label>
-            <label class="chair-opt" data-barber="Leah">
-              <input type="radio" name="barber" value="Leah">
-              <span class="chair-card">
-                <svg class="chair-art" viewBox="0 0 64 72" aria-hidden="true">
-                  <use href="#chair" /><text x="32" y="39" text-anchor="middle">5</text>
-                </svg>
-                <span class="chair-name">Leah</span>
-                <span class="chair-days">Tue–Fri</span>
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
-        <p class="form-error" id="form-error" role="alert"></p>
-        <button class="btn btn-primary" type="submit">Book chair</button>
-      </form>
-
-      <div class="confirm" id="confirm" hidden tabindex="-1">
-        <h3>Chair booked</h3>
-        <p id="confirm-text"></p>
-        <button class="btn btn-quiet" type="button" id="book-another">Book another</button>
-      </div>
+      <!-- Bookings are handled by Square Appointments. The owner changes services, prices and hours in Square, not here. -->
+      <a class="btn btn-primary btn-book" href="https://book.squareup.com/appointments/arxfw9xhmcwe9w/location/LF2J1BDHVSCMY" target="_blank" rel="noopener">
+        Book online
+        <span class="visually-hidden">(opens Square's booking page in a new tab)</span>
+      </a>
+      <p class="book-note">Secure booking by Square. Prefer to talk? Walk-ins are always welcome.</p>
     </section>
   </main>
 
