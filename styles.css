@@ -429,6 +429,7 @@ address {
 .book { text-align: center; }
 .book .btn-book { display: inline-block; font-size: 1.15rem; padding: 1rem 2.5rem; }
 .book-note { margin-top: 1rem; font-size: 0.9rem; color: #b9c0c3; }
+.book-note a { color: inherit; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -693,6 +694,23 @@ address {
 }
 .confirm:focus { outline: none; }
 .confirm p { margin: 0 0 1.25rem; }
+
+/* ---------- Privacy policy page ---------- */
+.policy {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
+}
+.policy > * { max-width: 42rem; }
+.policy h1 { font-size: var(--step-4); color: var(--felt); }
+.policy h2 { font-size: var(--step-2); margin-top: 2.5rem; }
+.policy li { margin-bottom: 0.5rem; }
+.policy-notice {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 2px solid var(--leather);
+  border-radius: 6px;
+}
 
 /* ---------- Footer ---------- */
 .site-footer {
