@@ -1,6 +1,21 @@
 /* Hale & Sons — palette pulled from the shop itself:
    porcelain tile walls, the felt price board, the blue disinfectant jar,
    oxblood leather chairs, chrome trim. */
+/* Fonts are kept in fonts/ so visitors' browsers don't contact Google.
+   Both are under the SIL Open Font License. */
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("fonts/big-shoulders-display.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root {
   --tile: #eef2f1;        /* porcelain tile walls */
   --tile-line: #d5dcdb;   /* grout */
