@@ -1,5 +1,7 @@
 # Hale & Sons Barbershop
 
+Live demo: https://devedamro.github.io/hale-and-sons-barbershop/
+
 A practice website for a made-up neighbourhood barbershop. The shop, barbers and phone number are fictional.
 
 ## Features
